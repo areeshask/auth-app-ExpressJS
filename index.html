@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login & Signup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="theme-toggle-wrapper">
+    <button id="theme-toggle">🌙 Dark Mode</button>
+  </div>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" data-tab="signup">Signup</button>
+      <button class="tab" data-tab="login">Login</button>
+    </div>
+
+    <!-- Signup Form -->
+    <form id="signup-form" class="form active" action="/signup" method="post">
+      <label for="signup-name">Name:</label>
+      <input type="text" id="signup-name" name="name" placeholder="Enter your name..." required />
+
+      <label for="signup-email">Email:</label>
+      <input type="email" id="signup-email" name="email" placeholder="Enter your email..." required />
+
+      <label for="signup-password">Password:</label>
+      <div class="password-wrapper">
+        <input type="password" id="signup-password" name="password" placeholder="Enter your password..." required />
+        <span class="toggle-password" onclick="togglePassword('signup-password')">👁️</span>
+      </div>
+
+      <button type="submit">Signup</button>
+    </form>
+
+    <!-- Login Form -->
+    <form id="login-form" class="form" action="/login" method="post">
+      <label for="login-email">Email:</label>
+      <input type="email" id="login-email" name="email" placeholder="Enter your email..." required />
+
+      <label for="login-password">Password:</label>
+      <div class="password-wrapper">
+        <input type="password" id="login-password" name="password" placeholder="Enter your password..." required />
+        <span class="toggle-password" onclick="togglePassword('login-password')">👁️</span>
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

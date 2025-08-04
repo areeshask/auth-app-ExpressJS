@@ -1,0 +1,207 @@
+:root {
+    --bg-color: #f9fafb;            /* very light gray */
+    --container-bg: #ffffff;        /* pure white */
+    --text-color: #2e2e2e;          /* dark gray */
+    --label-color: #4a4a4a;         /* medium dark gray */
+    --input-border: #d1d5db;        /* light gray */
+    --button-bg: #4192cf;           /* soft muted blue */
+    --button-hover: #6a91b9;        /* slightly darker blue */
+  }
+  
+  body.dark {
+    --bg-color: #1e1e1e;            /* dark background */
+    --container-bg: #2c2c2c;        /* darker gray container */
+    --text-color: #e1e1e1;          /* light gray text */
+    --label-color: #c0c0c0;         /* medium light gray */
+    --input-border: #444;           /* dark border */
+    --button-bg: #5a7cae;           /* muted dark blue */
+    --button-hover: #4b6aa0;        /* darker blue */
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  .theme-toggle-wrapper {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+  }
+  
+  #theme-toggle {
+    padding: 8px 14px;
+    background-color: var(--button-bg);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  #theme-toggle:hover {
+    background-color: var(--button-hover);
+  }
+  
+  .container {
+    width: 100%;
+    max-width: 500px;
+    background-color: var(--container-bg);
+    padding: 35px 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(46, 46, 46, 0.07);
+    transition: background-color 0.3s ease;
+  }
+  
+  .tabs {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  
+  .tab {
+    flex: 1;
+    padding: 12px;
+    background-color: #f3f4f6;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 6px 6px 0 0;
+    color: var(--label-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  body.dark .tab {
+    background-color: #3a3a3a;
+    color: var(--text-color);
+  }
+  
+  .tab.active {
+    background-color: var(--button-bg);
+    color: #fff;
+  }
+  
+  .form {
+    display: none;
+  }
+  
+  .form.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--label-color);
+  }
+  
+  input[type="text"],
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid var(--input-border);
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: transparent;
+    color: var(--text-color);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+  }
+  
+  input:focus {
+    border-color: var(--button-bg);
+    outline: none;
+  }
+  
+  button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--button-bg);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  button[type="submit"]:hover {
+    background-color: var(--button-hover);
+  }
+
+  .password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;  /* vertically center input and icon */
+  }
+  
+  .password-wrapper input {
+    flex: 1;
+    padding-right: 40px; /* space so text doesn't go under eye */
+    height: 40px;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  
+  .toggle-password {
+    position: absolute;
+    right: 12px;
+    cursor: pointer;
+    font-size: 18px;          /* slightly smaller, adjust if needed */
+    user-select: none;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;           /* keep line height tight */
+    height: 24px;
+    color: var(--label-color);
+    vertical-align: middle;   /* help with emoji baseline */
+    /* optionally: */
+    /* padding-bottom: 2px;  if still a little off */
+    transform: translateY(calc(-50% + 1px));
+  }
+  
+  
+  
+  /* Animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Responsive */
+  @media (max-width: 480px) {
+    .container {
+      padding: 25px 20px;
+    }
+  }
+  
+  
+  
